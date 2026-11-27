@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f2">
-  <meta name="description" content="BassamAI Lab — مختبر شخصي للأفكار والتجارب الرقمية التي أبنيها بمساعدة أدوات الذكاء الاصطناعي.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="مختبر بسام الشخصي: ستة مشاريع رقمية بُنيت بمساعدة أدوات الذكاء الاصطناعي، للتعلّم وللبيت وللتقديم.">
   <meta property="og:title" content="BassamAI Lab — أفكار تبدأ بالفضول">
-  <meta property="og:description" content="مساحة شخصية أستكشف فيها إمكانات الذكاء الاصطناعي، وأحوّل الأفكار والاحتياجات إلى مشاريع رقمية قابلة للاستخدام.">
+  <meta property="og:description" content="ستة مشاريع من مختبر شخصي: للتعلّم، وللبيت، وللتقديم.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bassamailab.xyz/">
   <meta property="og:locale" content="ar_OM">
@@ -15,405 +15,455 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BassamAI Lab: أفكار تبدأ بالفضول، وتصير شيئًا حقيقيًا.">
+  <meta property="og:image:alt" content="BassamAI Lab: أفكار تبدأ بالفضول، وتصير شيئًا حقيقيًا. ستة مشاريع بستة ألوان.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://bassamailab.xyz/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <title>BassamAI Lab — أفكار تبدأ بالفضول</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #f7f7f2;
-      --paper-2: #efefe7;
-      --ink: #163b39;
-      --muted: #667875;
-      --teal: #0d827a;
-      --teal-dark: #105b57;
-      --teal-pale: #dcece6;
-      --line: #dce2d9;
-      --coral: #eea17d;
-      --yellow: #f0cf76;
-      --white: #fffefa;
-      --shadow: 0 24px 60px rgba(22, 59, 57, .09);
-      --radius: 24px;
-      --content: 1160px;
+      --paper: #fff;
+      --ink: #101418;
+      --soft: #454d56;
+      --line: #dfe2e6;
+      --ease: cubic-bezier(.16, 1, .3, 1);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: "Tajawal", "Noto Sans Arabic", Tahoma, sans-serif;
-      font-size: 16px;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Alexandria, Tahoma, sans-serif; font-weight: 300; line-height: 1.9; }
+    img { display: block; max-width: 100%; height: auto; }
+    b, dt { font-weight: 700; }
+    a { color: inherit; text-underline-offset: .3em; }
+    h1, h2, h3 { margin: 0; line-height: 1.4; font-weight: 800; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    ::selection { background: var(--ink); color: var(--paper); }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    .wrap { width: min(1320px, 100% - 32px); margin-inline: auto; }
+    .skip { position: absolute; top: -100px; right: 16px; z-index: 5; background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 8px; }
+    .skip:focus { top: 12px; }
+
+    /* Header and intro */
+    .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 20px; padding-block: 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; direction: ltr; }
+    .brand img { width: 30px; height: 30px; }
+    .nav ul { display: flex; gap: clamp(16px, 3vw, 32px); list-style: none; margin: 0; padding: 0; font-size: .92rem; font-weight: 500; }
+    .nav ul a { display: inline-block; padding-block: 8px; text-decoration: none; }
+    .nav ul a:hover { text-decoration: underline; }
+    .intro { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: end; padding-block: 18px 28px; }
+    .intro h1 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); }
+    .intro h1 span { display: block; }
+    .intro p { color: var(--soft); max-width: 48ch; }
+
+    /* Each project's world: --w field, --on text, --acc accent, --mute secondary text */
+    .fursan { --w: #05674f; --on: #fff; --acc: #ffd25a; --mute: #d5efe6; }
+    .livingbook { --w: #0e6481; --on: #fff; --acc: #fff; --mute: #d9eef5; }
+    .wordcraft { --w: #ffb806; --on: #2c1308; --acc: #2c1308; --mute: #4a2610; }
+    .dinner { --w: #f6dcc0; --on: #183726; --acc: #1f5238; --mute: #39503f; }
+    .luban { --w: #0a1b2e; --on: #f3ecdc; --acc: #e5ab55; --mute: #c9cfd6; }
+    .clacket { --w: #122a25; --on: #f2f4ee; --acc: #f1cf6e; --mute: #c3d1cb; }
+
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 24px; border: 2px solid var(--acc); border-radius: 99px; background: var(--acc); color: var(--w); font-weight: 700; font-size: .95rem; text-decoration: none; transition: transform .25s var(--ease); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: none; }
+    .wait { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border: 2px dashed currentColor; border-radius: 99px; font-weight: 500; font-size: .92rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 22px; }
+    .more { font-weight: 500; font-size: .92rem; padding-block: 8px; }
+
+    /* Six worlds */
+    .worlds { display: flex; gap: 6px; height: clamp(450px, 62vh, 580px); }
+    .world { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 14px; background: var(--w); color: var(--on); transition: flex-grow .7s var(--ease); }
+    .world.on { flex-grow: 8; }
+    .tab { position: absolute; inset: 0; width: 100%; border: 0; background: none; color: inherit; font: 700 1.3rem Alexandria, Tahoma, sans-serif; cursor: pointer; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; }
+    .tab:hover { background: rgb(255 255 255 / .1); }
+    .tab:focus-visible { outline-offset: -8px; }
+    .on .tab { visibility: hidden; }
+    .panel { position: absolute; inset: 0; container-type: inline-size; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+    .on .panel { visibility: visible; opacity: 1; transition: opacity .35s .28s, visibility 0s; }
+    .panel-in { height: 100%; display: grid; grid-template-columns: 1fr 1.5fr; gap: 28px; align-items: center; padding: 30px; }
+    .panel h2 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); margin-bottom: 8px; }
+    .panel h2:focus { outline: none; }
+    .panel h2:focus-visible { outline: 3px solid currentColor; }
+    .panel p { font-size: .96rem; }
+    .panel img { width: 100%; border-radius: 8px; box-shadow: 0 24px 48px -22px rgb(0 0 0 / .65); }
+    @container (max-width: 700px) {
+      .panel-in { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 20px; }
+      .panel img { order: -1; max-height: 230px; width: auto; margin-inline: auto; }
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .22;
-      background-image: radial-gradient(#9caea4 .55px, transparent .55px); background-size: 7px 7px;
-      mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+
+    /* Project index */
+    .projects-head { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; padding-block: 104px 56px; }
+    .projects-head h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); margin-bottom: 14px; }
+    .projects-head p { color: var(--soft); max-width: 52ch; }
+    .groups { margin: 0; align-self: end; }
+    .groups div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding-block: 12px; border-top: 1px solid var(--line); }
+    .groups dt { font-weight: 800; }
+    .groups dd { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 20px; }
+    .groups a { font-weight: 400; }
+
+    /* Scenes */
+    .scene { background: var(--w); color: var(--on); padding-block: clamp(64px, 8vw, 112px); overflow: hidden; }
+    .scene h2 { font-size: clamp(2.3rem, 5vw, 4rem); }
+    .lead { font-size: clamp(1.08rem, 1.5vw, 1.3rem); max-width: 50ch; margin-top: 12px; line-height: 2; }
+    .mute { color: var(--mute); }
+    .shot { margin: 0; }
+    .shot img { width: 100%; border-radius: 12px; box-shadow: 0 36px 70px -34px rgb(0 0 0 / .7); }
+    .clacket .shot img, .livingbook .shot img, .clacket .panel img, .livingbook .panel img { outline: 1px solid rgb(255 255 255 / .28); }
+    .shot figcaption { margin-top: 12px; font-size: .84rem; color: var(--mute); }
+    .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .about-it { margin: 26px 0 0; display: grid; gap: 4px; font-size: .94rem; }
+    .about-it div { display: flex; gap: 10px; }
+    .about-it dt { font-weight: 700; flex: none; }
+    .about-it dd { margin: 0; color: var(--mute); }
+
+    /* Fursan: the six-stage path */
+    .path-title { margin-top: 72px; font-size: 1.35rem; }
+    .path { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); counter-reset: stage; }
+    .path li { counter-increment: stage; position: relative; padding-top: 62px; text-align: center; }
+    .path li::before { content: counter(stage, arabic-indic); position: absolute; top: 0; right: calc(50% - 23px); width: 46px; height: 46px; border-radius: 50%; background: var(--acc); color: var(--w); display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; z-index: 1; }
+    .path li::after { content: ""; position: absolute; top: 22px; right: 50%; width: 100%; border-top: 3px dashed rgb(255 255 255 / .45); }
+    .path li:last-child::after { display: none; }
+    .path b { display: block; font-size: 1.15rem; }
+    .path span { font-size: .84rem; color: var(--mute); }
+
+    /* Living book: the lesson sequence */
+    .flip .shot { order: 2; }
+    .flow { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .flow li { border-top: 3px solid rgb(255 255 255 / .55); padding-top: 14px; }
+    .flow b { display: block; font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.45; font-weight: 800; }
+    .flow span { font-size: .92rem; color: var(--mute); }
+
+    /* WordCraft: the game shelf */
+    .tiles { list-style: none; margin: 56px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; direction: ltr; }
+    .tiles li { background: #fff; color: #2c1308; border-radius: 10px; padding: 12px 18px; font-weight: 500; font-size: .95rem; box-shadow: 0 5px 8px -3px rgb(80 40 0 / .35); }
+    .tiles-title { margin-top: 72px; text-align: center; font-size: 1.35rem; }
+    .tiles-title + .tiles { margin-top: 22px; }
+
+    /* Dinner: a day in the plan */
+    .day { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .day li { background: #fff7ee; border-radius: 16px; padding: 24px; }
+    .day b { display: block; font-size: 1.15rem; margin-bottom: 6px; }
+    .day span { font-size: .93rem; color: var(--mute); }
+
+    /* Luban: the screen at full width */
+    .luban .shot { margin-top: 40px; }
+    .luban .shot img { border: 10px solid #02070d; }
+    .facts { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 36px; margin-top: 44px; }
+    .facts h3 { color: var(--acc); font-size: 1.08rem; margin-bottom: 4px; }
+    .facts p { color: var(--mute); font-size: .95rem; }
+    .facts a { color: var(--on); }
+
+    /* Clacket: four gates */
+    .gates { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; counter-reset: gate; }
+    .gates li { counter-increment: gate; background: #1b3a33; padding: 22px; }
+    .gates li:first-child { border-radius: 0 14px 14px 0; }
+    .gates li:last-child { border-radius: 14px 0 0 14px; }
+    .gates b { display: block; font-size: 1.3rem; color: var(--acc); }
+    .gates b::before { content: counter(gate, arabic-indic) ". "; }
+    .gates span { font-size: .92rem; color: var(--mute); }
+    .gates-title { margin-top: 72px; font-size: 1.35rem; }
+    .gates-title + .gates { margin-top: 20px; }
+
+    /* Philosophy, about, footer */
+    .philosophy { padding-block: clamp(80px, 11vw, 150px); }
+    .philosophy h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); }
+    .philosophy h2 span { display: block; }
+    .spectrum { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-block: 36px; height: 18px; }
+    .spectrum i { background: var(--w); border-radius: 99px; }
+    .philosophy p { font-size: 1.18rem; max-width: 62ch; color: var(--soft); line-height: 2.1; }
+    .about { background: var(--ink); color: #fff; padding-block: clamp(64px, 8vw, 104px); }
+    .about .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: start; }
+    .about h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+    .about p { color: #ccd2d9; max-width: 60ch; line-height: 2.1; }
+    .about .btn { --acc: #fff; --w: #101418; margin-top: 26px; }
+    footer { background: var(--ink); color: #aab2bb; font-size: .86rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 22px; border-top: 1px solid #2d343c; }
+    footer a { display: inline-block; padding-block: 6px; }
+
+    @media (max-width: 960px) {
+      .intro, .projects-head, .split, .about .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .flip .shot { order: 0; }
+      .worlds { flex-direction: column; height: auto; }
+      .world { flex: none; height: 60px; transition: none; }
+      .world.on { height: auto; }
+      .tab { writing-mode: horizontal-tb; font-size: 1.08rem; }
+      .panel { display: none; }
+      .on .panel { display: block; position: static; }
+      .panel-in { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 20px; }
+      .panel img { order: 0; max-height: none; width: 100%; }
+      .projects-head { padding-block: 72px 40px; }
+      .path { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .path li { text-align: right; padding: 0 62px 0 0; min-height: 52px; }
+      .path li::before { right: 0; }
+      .path li::after { top: 46px; right: 22px; width: auto; height: calc(100% - 32px); border-top: 0; border-right: 3px dashed rgb(255 255 255 / .45); }
+      .flow, .gates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gates li:nth-child(n) { border-radius: 12px; }
+      .day, .facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    img, svg { max-width: 100%; }
-    .container { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
-    .section { padding-block: 104px; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--teal); font-size: .83rem; font-weight: 800; letter-spacing: .01em; }
-    .eyebrow::before { content: ""; width: 24px; height: 2px; border-radius: 4px; background: currentColor; }
-    h1,h2,h3,p { margin-top: 0; }
-    h1,h2,h3 { letter-spacing: -.035em; }
-    .section-title { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.3; margin: 14px 0 10px; font-weight: 800; }
-    .section-description { color: var(--muted); max-width: 580px; margin-bottom: 0; font-size: 1.04rem; }
-    .small-link { display: inline-flex; align-items: center; gap: 10px; color: var(--teal-dark); font-weight: 800; white-space: nowrap; transition: gap .2s ease; }
-    .small-link:hover { gap: 15px; }
-    .arrow { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid currentColor; border-radius: 50%; line-height: 1; }
-
-    /* Navigation */
-    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(247,247,242,.86); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(220,226,217,.8); }
-    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
-    .brand-mark { position: relative; display: grid; place-items: center; width: 43px; height: 43px; border-radius: 14px; background: var(--ink); color: var(--white); overflow: hidden; }
-    .brand-mark svg { width: 29px; height: 29px; }
-    .brand-mark::after { content: ""; position: absolute; width: 22px; height: 22px; border: 1px solid rgba(255,255,255,.26); border-radius: 50%; left: -7px; bottom: -9px; }
-    .brand-name { font-size: 1.03rem; line-height: 1.2; font-weight: 900; direction: ltr; text-align: right; letter-spacing: -.04em; }
-    .brand-name span { color: var(--teal); }
-    .brand-sub { display: block; margin-top: 4px; font-size: .67rem; line-height: 1.3; color: var(--muted); font-weight: 600; letter-spacing: 0; }
-    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
-    .nav-links a { font-size: .91rem; color: #4c6460; font-weight: 700; transition: color .2s ease; }
-    .nav-links a:hover { color: var(--teal); }
-    .nav-cta { padding: 11px 18px; border-radius: 12px; background: var(--ink); color: var(--white) !important; box-shadow: 0 5px 0 rgba(22,59,57,.08); }
-    .menu-toggle { display: none; border: 1px solid var(--line); border-radius: 12px; width: 44px; height: 44px; background: var(--white); color: var(--ink); cursor: pointer; }
-
-    /* Hero */
-    .hero { position: relative; overflow: hidden; padding: 82px 0 86px; }
-    .hero::before { content: ""; position: absolute; width: 420px; height: 420px; border: 1px solid #e3e4d7; border-radius: 50%; top: -190px; left: -190px; }
-    .hero::after { content: ""; position: absolute; width: 210px; height: 210px; border: 1px solid #e7e4d8; border-radius: 50%; bottom: -130px; right: 17%; }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .95fr; align-items: center; gap: clamp(38px, 6vw, 90px); }
-    .hero-copy { max-width: 620px; }
-    .status-pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 13px; margin-bottom: 21px; border: 1px solid #d5e2d8; border-radius: 999px; color: #3e625c; background: rgba(255,254,250,.74); font-size: .79rem; font-weight: 700; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #219d86; box-shadow: 0 0 0 4px rgba(33,157,134,.12); }
-    .hero h1 { margin: 0; max-width: 680px; font-size: clamp(2.75rem, 5.45vw, 5.05rem); line-height: 1.16; font-weight: 900; letter-spacing: -.055em; }
-    .hero h1 .highlight { position: relative; display: inline-block; z-index: 0; color: var(--teal); white-space: nowrap; }
-    .hero h1 .highlight::after { content: ""; position: absolute; right: 2px; left: 0; bottom: 1px; height: 13px; z-index: -1; background: var(--yellow); opacity: .72; border-radius: 3px; transform: rotate(-1.3deg); }
-    .hero-text { max-width: 555px; margin: 25px 0 27px; font-size: clamp(1.04rem, 1.4vw, 1.19rem); line-height: 2; color: #5f7470; }
-    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 51px; padding: 12px 20px; border: 1px solid transparent; border-radius: 14px; font-weight: 800; font-size: .93rem; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; cursor: pointer; }
-    .btn:hover { transform: translateY(-3px); }
-    .btn-primary { color: var(--white); background: var(--teal-dark); box-shadow: 0 7px 0 rgba(16,91,87,.12); }
-    .btn-primary:hover { background: #0b706a; box-shadow: 0 10px 20px rgba(16,91,87,.13); }
-    .btn-secondary { background: rgba(255,254,250,.68); border-color: #d7ded5; color: var(--ink); }
-    .btn-secondary:hover { background: var(--white); }
-    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 30px; color: #798984; font-size: .81rem; }
-    .hero-note svg { flex-shrink: 0; color: var(--teal); }
-
-    /* Hero artwork: real screenshots from the published projects */
-    .lab-art { min-height: 530px; position: relative; display: block; isolation: isolate; }
-    .art-grid { position: absolute; width: 85%; height: 82%; border-radius: 40px; top: 8%; left: 5%; transform: rotate(-5deg); background-image: linear-gradient(rgba(20,82,76,.065) 1px, transparent 1px), linear-gradient(90deg, rgba(20,82,76,.065) 1px, transparent 1px); background-size: 24px 24px; mask-image: radial-gradient(ellipse at center, #000 24%, transparent 78%); pointer-events: none; }
-    .orbit { position: absolute; width: 390px; height: 390px; top: 50%; left: 50%; border: 1px solid #d9e2d9; border-radius: 50%; transform: translate(-50%, -50%) rotate(22deg); pointer-events: none; }
-    .orbit::before { content: ""; position: absolute; top: 31px; right: 55px; width: 12px; height: 12px; background: var(--coral); border-radius: 50%; box-shadow: 0 0 0 7px rgba(238,161,125,.13); }
-    .orbit::after { content: ""; position: absolute; bottom: 33px; left: 45px; width: 8px; height: 8px; background: var(--teal); border-radius: 50%; }
-    .hero-shot { position: relative; display: block; margin: 0; padding: 0; overflow: hidden; border: 1px solid #e0e6dd; border-radius: 19px; background: #fff; box-shadow: 0 24px 55px rgba(22,59,57,.15); line-height: 0; text-decoration: none; transition: box-shadow .22s ease; }
-    .hero-shot:hover { box-shadow: 0 30px 66px rgba(22,59,57,.2); }
-    .hero-shot img { display: block; width: 100%; height: auto; background: #fff; }
-    .hero-shot-caption { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 43px; padding: 10px 13px; border-bottom: 1px solid #eef0e9; background: rgba(255,254,250,.98); color: var(--ink); font-size: .76rem; font-weight: 800; line-height: 1.35; }
-    .shot-kicker { color: #81958d; font-size: .62rem; font-weight: 800; letter-spacing: .035em; direction: ltr; white-space: nowrap; }
-    .shot-link { color: var(--teal); font-size: .7rem; direction: ltr; white-space: nowrap; }
-    .hero-shot-fursan { width: min(400px, 74%); margin: 20px 0 0 auto; transform: rotate(3deg); z-index: 2; }
-    .hero-shot-dinner { width: min(370px, 70%); margin: -22px auto 0 0; transform: rotate(-3.2deg); z-index: 3; }
-    .art-caption { position: relative; width: max-content; max-width: 100%; margin: 3px auto 0; padding: 5px 10px; border: 1px solid #e0e6dd; border-radius: 999px; background: rgba(255,254,250,.88); font-size: .72rem; color: #82918a; white-space: nowrap; display: flex; align-items: center; gap: 8px; z-index: 4; }
-    .art-caption::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
-
-    /* Projects */
-    .projects-section { background: var(--white); border-block: 1px solid #ebece5; }
-    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 23px; }
-    .project-card { min-width: 0; border: 1px solid #e3e8df; border-radius: var(--radius); background: var(--paper); overflow: hidden; transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
-    .project-card:hover { transform: translateY(-5px); box-shadow: 0 22px 40px rgba(22,59,57,.08); border-color: #c7d8ce; }
-    .project-visual { position: relative; width: 100%; aspect-ratio: 1.9 / 1; min-height: 0; padding: 0; overflow: hidden; background: #e7eee8; }
-    .project-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-    .visual-fursan { background: #dceee8; }
-    .visual-dinner { background: #f4e8d9; }
-    .project-body { padding: 25px 27px 27px; }
-    .project-meta { display: flex; align-items: center; gap: 8px; color: var(--teal); font-size: .76rem; font-weight: 800; }
-    .project-meta .meta-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
-    .project-title { font-size: clamp(1.4rem, 2vw, 1.8rem); margin: 10px 0 9px; line-height: 1.45; }
-    .project-description { color: var(--muted); font-size: .96rem; margin-bottom: 22px; max-width: 550px; }
-    .project-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 18px; border-top: 1px solid #e2e7df; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag { font-size: .68rem; color: #6a8078; background: #e9eee6; border-radius: 7px; padding: 4px 9px; font-weight: 700; }
-    .project-link { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; font-size: .82rem; font-weight: 900; color: var(--teal-dark); }
-    .project-link .link-icon { display: grid; place-items: center; width: 29px; height: 29px; border: 1px solid #c7d8cd; border-radius: 50%; transition: transform .2s ease; }
-    .project-link:hover .link-icon { transform: translate(-2px, -2px); }
-
-    /* Philosophy */
-    .philosophy { padding-block: 98px; }
-    .philosophy-panel { position: relative; display: grid; grid-template-columns: 1fr 200px; gap: 36px; align-items: center; padding: clamp(30px,5vw,65px); background: var(--ink); border-radius: 30px; color: white; overflow: hidden; }
-    .philosophy-panel::before { content: ""; position: absolute; width: 410px; height: 410px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; top: -240px; left: 12%; }
-    .philosophy-panel::after { content: ""; position: absolute; width: 300px; height: 300px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; bottom: -230px; right: 36%; }
-    .philosophy-copy, .philosophy-symbol { position: relative; z-index: 1; }
-    .philosophy-copy .eyebrow { color: #9bd6c3; }
-    .philosophy-copy h2 { max-width: 700px; margin: 13px 0 14px; font-size: clamp(1.9rem,4vw,3.25rem); line-height: 1.35; font-weight: 800; }
-    .philosophy-copy h2 span { color: #9bd6c3; }
-    .philosophy-copy p { max-width: 650px; margin-bottom: 0; color: #c0d1cb; line-height: 2; }
-    .philosophy-symbol { display: grid; place-items: center; justify-self: center; width: 160px; height: 160px; border: 1px solid rgba(190,230,215,.4); border-radius: 50%; transform: rotate(-10deg); }
-    .symbol-inner { position: relative; display: grid; place-items: center; width: 103px; height: 103px; border: 1px solid rgba(190,230,215,.45); border-radius: 27px; background: rgba(255,255,255,.05); }
-    .symbol-inner::before, .symbol-inner::after { content: ""; position: absolute; width: 15px; height: 15px; border-radius: 50%; background: var(--yellow); }
-    .symbol-inner::before { top: -7px; left: 14px; }
-    .symbol-inner::after { bottom: 9px; right: -7px; background: var(--coral); }
-    .symbol-inner svg { width: 54px; height: 54px; }
-
-
-    /* About and footer */
-    .about-section { padding-top: 30px; padding-bottom: 96px; }
-    .about-panel { display: flex; align-items: center; justify-content: space-between; gap: 34px; padding: clamp(28px,4vw,47px); background: #e8eee5; border-radius: 24px; }
-    .about-copy { max-width: 740px; }
-    .about-copy h2 { font-size: clamp(1.7rem,3vw,2.5rem); margin: 12px 0 10px; line-height: 1.4; }
-    .about-copy p { color: #5c7169; margin-bottom: 0; line-height: 2; }
-    .contact-link { margin-top: 20px; min-height: 44px; }
-    .about-stamp { display: grid; place-items: center; flex: 0 0 105px; width: 105px; height: 105px; border: 1px solid #bdcfc2; border-radius: 50%; color: var(--teal-dark); transform: rotate(8deg); }
-    .about-stamp span { font-size: .7rem; line-height: 1.4; font-weight: 900; text-align: center; }
-    .site-footer { padding: 27px 0 32px; border-top: 1px solid #e0e5dc; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .footer-brand { display: flex; align-items: center; gap: 10px; color: #5f756e; font-weight: 800; font-size: .8rem; }
-    .footer-brand .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
-    .footer-brand .brand-mark svg { width: 23px; }
-    .footer-note { color: #86958d; font-size: .75rem; }
-    .footer-links { display: flex; gap: 18px; color: #5f756e; font-size: .8rem; font-weight: 700; }
-    .footer-links a:hover { color: var(--teal); }
-
-    /* small details and responsive */
-    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.25,1); }
-    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    .project-card:nth-child(2) { transition-delay: .07s; }
-    :focus-visible { outline: 3px solid #efb65b; outline-offset: 4px; }
-    @media (max-width: 920px) {
-      .hero { padding-top: 55px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
-      .hero-copy { max-width: 760px; }
-      .lab-art { width: min(590px, 100%); margin-inline: auto; min-height: 500px; }
-      .hero-shot-fursan { width: min(400px, 74%); margin-right: 4%; }
-      .hero-shot-dinner { width: min(370px, 70%); margin-left: 4%; }
-      .hero h1 { max-width: 800px; }
-      .hero-text { max-width: 720px; }
-      .project-visual { min-height: 0; padding: 0; aspect-ratio: 1.75 / 1; }
-      .project-body { padding: 23px; }
-      .philosophy-panel { grid-template-columns: 1fr 140px; }
-      .philosophy-symbol { width: 130px; height: 130px; }
-      .symbol-inner { width: 84px; height: 84px; }
+    @media (max-width: 520px) {
+      .flow, .gates { grid-template-columns: minmax(0, 1fr); }
+      .tiles li { padding: 9px 13px; font-size: .86rem; }
+      .luban .shot img { border-width: 5px; }
     }
-    @media (max-width: 680px) {
-      .container { width: min(100% - 32px, var(--content)); }
-      .section { padding-block: 74px; }
-      .nav { min-height: 72px; }
-      .menu-toggle { display: grid; place-items: center; }
-      .nav-links { display: none; position: absolute; top: calc(100% + 1px); right: 0; left: 0; padding: 15px 20px 20px; border-bottom: 1px solid var(--line); background: rgba(247,247,242,.98); box-shadow: 0 15px 20px rgba(22,59,57,.05); align-items: stretch; gap: 4px; }
-      .nav-links.is-open { display: flex; flex-direction: column; }
-      .nav-links a { padding: 10px 8px; }
-      .nav-links .nav-cta { text-align: center; margin-top: 4px; }
-      .hero { padding: 46px 0 58px; }
-      .hero h1 { font-size: clamp(2.45rem, 11vw, 4.1rem); line-height: 1.2; }
-      .hero h1 .highlight { white-space: normal; }
-      .hero h1 .highlight::after { height: 9px; }
-      .hero-text { margin: 19px 0 22px; font-size: 1rem; line-height: 1.9; }
-      .hero-actions { align-items: stretch; }
-      .hero-actions .btn { flex: 1 1 auto; padding-inline: 14px; }
-      .hero-note { align-items: flex-start; line-height: 1.8; }
-      .lab-art { min-height: 0; margin-top: 2px; padding-bottom: 6px; }
-      .orbit { width: 300px; height: 300px; }
-      .hero-shot-fursan { width: 74%; margin-top: 14px; margin-right: 2%; }
-      .hero-shot-dinner { width: 70%; margin-top: -18px; margin-left: 1%; }
-      .hero-shot-caption { min-height: 37px; padding: 8px 10px; font-size: .7rem; }
-      .shot-kicker { font-size: .56rem; }
-      .shot-link { font-size: .64rem; }
-      .art-caption { font-size: .63rem; white-space: normal; text-align: center; }
-      .section-head { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 27px; }
-      .section-title { font-size: clamp(1.9rem, 8vw, 2.6rem); }
-      .section-description { font-size: .98rem; }
-      .project-grid { grid-template-columns: 1fr; gap: 18px; }
-      .project-visual { min-height: 0; padding: 0; aspect-ratio: 1.75 / 1; }
-      .project-body { padding: 21px; }
-      .project-title { font-size: 1.5rem; }
-      .project-description { font-size: .93rem; }
-      .project-footer { align-items: flex-start; flex-direction: column; }
-      .philosophy { padding-block: 72px; }
-      .philosophy-panel { grid-template-columns: 1fr; gap: 24px; padding: 30px 25px; border-radius: 23px; }
-      .philosophy-copy h2 { font-size: 2rem; }
-      .philosophy-symbol { justify-self: start; width: 96px; height: 96px; }
-      .symbol-inner { width: 65px; height: 65px; border-radius: 20px; }
-      .symbol-inner svg { width: 39px; }
-      .about-section { padding-top: 0; padding-bottom: 70px; }
-      .about-panel { align-items: flex-start; flex-direction: column-reverse; gap: 18px; padding: 25px; }
-      .about-stamp { flex-basis: 78px; width: 78px; height: 78px; }
-      .about-stamp span { font-size: .58rem; }
-      .footer-inner { align-items: flex-start; flex-direction: column; gap: 15px; }
-      .footer-links { flex-wrap: wrap; }
-    }
-    @media (max-width: 390px) {
-      .brand-name { font-size: .95rem; }
-      .brand-mark { width: 39px; height: 39px; }
-      .hero-actions { flex-direction: column; }
-      .lab-art { min-height: 0; }
-      .hero-shot-fursan { width: 75%; }
-      .hero-shot-dinner { width: 71%; margin-top: -16px; }
-      .art-caption { max-width: 95%; }
-      .project-visual { padding: 0; min-height: 0; aspect-ratio: 1.55 / 1; }
+    /* Without JavaScript the accordion cannot open, so every panel is shown in a column. */
+    @media (scripting: none) {
+      .worlds { flex-direction: column; height: auto; }
+      .world, .world.on { flex: none; height: auto; }
+      .tab { display: none; }
+      .panel { position: static; display: block; visibility: visible; opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .js .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+      .world, .panel, .on .panel, .btn { transition: none; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="BassamAI Lab — الصفحة الرئيسية">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none"><path d="M7 22.5 12.3 9h3.4L21 22.5M9.2 17.5h9.6M20.8 11.2l4.8 2.8-4.8 2.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25.8" cy="22.5" r="2.2" fill="#F0CF76"/></svg>
-        </span>
-        <span><span class="brand-name">BassamAI <span>Lab</span></span><span class="brand-sub">مختبر الأفكار والتجارب</span></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="site-menu">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <nav class="nav-links" id="site-menu" aria-label="التنقل الرئيسي">
-        <a href="#projects">المشاريع</a>
-        <a href="#philosophy">فلسفة المختبر</a>
-        <a href="#about">عن بسام</a>
-      </nav>
-    </div>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="wrap">
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#main"><img src="assets/favicon.svg" alt="" width="30" height="30">BassamAI Lab</a>
+      <ul>
+        <li><a href="#projects">المشاريع</a></li>
+        <li><a href="#philosophy">فلسفة المختبر</a></li>
+        <li><a href="#about">عن بسام</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="status-pill"><span class="status-dot" aria-hidden="true"></span> مختبر شخصي · تجارب الذكاء الاصطناعي</div>
-          <h1>أفكار تبدأ بالفضول،<br><span class="highlight">وتصير شيئًا حقيقيًا.</span></h1>
-          <p class="hero-text">مساحة شخصية أستكشف فيها إمكانات الذكاء الاصطناعي، وأحوّل الأفكار والاحتياجات إلى مشاريع رقمية قابلة للاستخدام. هنا أجرّب، وأبني، وأتعلّم في الطريق.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">اكتشف المشاريع <span aria-hidden="true">↙</span></a>
-            <a class="btn btn-secondary" href="#about">حكاية المختبر <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-note">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg>
-            ليس معرض أدوات؛ بل مساحة لما يمكن صنعه بها.
-          </div>
-        </div>
-
-        <div class="lab-art reveal" aria-label="لقطات حقيقية من واجهتي مشروعي فرسان الحساب ودليل العشاء المنزلي الذكي">
-          <div class="art-grid" aria-hidden="true"></div>
-          <div class="orbit" aria-hidden="true"></div>
-          <a class="hero-shot hero-shot-fursan" href="https://fursan.bassamailab.xyz" target="_blank" rel="noopener noreferrer" aria-label="زيارة مشروع فرسان الحساب">
-            <span class="hero-shot-caption"><span>فرسان الحساب</span><span class="shot-kicker">تعليم</span></span>
-            <img src="assets/fursan-preview.webp" alt="لقطة شاشة حقيقية من الصفحة الرئيسية لمنصة فرسان الحساب" width="1400" height="868" fetchpriority="high" decoding="async">
-          </a>
-          <a class="hero-shot hero-shot-dinner" href="https://dinner.bassamailab.xyz" target="_blank" rel="noopener noreferrer" aria-label="زيارة مشروع دليل العشاء المنزلي الذكي">
-            <span class="hero-shot-caption"><span>دليل العشاء المنزلي الذكي</span><span class="shot-link">زيارة ↖</span></span>
-            <img src="assets/dinner-preview.webp" alt="لقطة شاشة حقيقية من واجهة دليل العشاء المنزلي الذكي" width="1400" height="984" decoding="async">
-          </a>
-          <div class="art-caption">لقطات حقيقية من مشاريع منشورة</div>
-        </div>
+  <main id="main">
+    <div class="wrap">
+      <div class="intro">
+        <h1><span>أفكار تبدأ بالفضول،</span> <span>وتصير شيئًا حقيقيًا.</span></h1>
+        <p>مختبر شخصي أحوّل فيه الأفكار والاحتياجات إلى مشاريع رقمية. ستة منها هنا، للتعلّم وللبيت وللتقديم. اختر واحدًا وادخل عالمه.</p>
       </div>
-    </section>
 
-    <section class="section projects-section" id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <div><span class="eyebrow">من داخل المختبر</span><h2 class="section-title">أشياء خرجت من المختبر.</h2><p class="section-description">كل مشروع بدأ بسؤال مختلف، لكنه يشترك مع الآخر في الرغبة بتحويل الفكرة إلى شيء يمكن تجربته والاستفادة منه.</p></div>
-          <a class="small-link" href="#philosophy">ما الذي يجمعها؟ <span class="arrow" aria-hidden="true">↙</span></a>
-        </div>
-        <div class="project-grid">
-          <article class="project-card reveal" data-category="learning">
-            <div class="project-visual visual-fursan">
-              <img src="assets/fursan-preview.webp" alt="لقطة شاشة من الواجهة الرئيسية لمنصة فرسان الحساب" width="1400" height="868" loading="lazy" decoding="async">
-            </div>
-            <div class="project-body">
-              <div class="project-meta"><span>تعليم رقمي</span><span class="meta-dot" aria-hidden="true"></span><span>مشروع منشور</span></div>
-              <h3 class="project-title">فرسان الحساب</h3>
-              <p class="project-description">منصة تعليمية تفاعلية تجعل التدرّب على الحساب وجدول الضرب تجربة أكثر حيوية، وتمنح المتعلّم مساحة للتحدي والتقدّم.</p>
-              <div class="project-footer"><div class="project-tags"><span class="tag">تعلّم تفاعلي</span><span class="tag">تعليم</span></div><a class="project-link" href="https://fursan.bassamailab.xyz" target="_blank" rel="noopener noreferrer">جرّب المشروع <span class="link-icon" aria-hidden="true">↖</span></a></div>
-            </div>
-          </article>
-          <article class="project-card reveal" data-category="daily-life">
-            <div class="project-visual visual-dinner">
-              <img src="assets/dinner-preview.webp" alt="لقطة شاشة من واجهة دليل العشاء المنزلي الذكي وتخطيط الوجبات" width="1400" height="984" loading="lazy" decoding="async">
-            </div>
-            <div class="project-body">
-              <div class="project-meta"><span>الحياة اليومية</span><span class="meta-dot" aria-hidden="true"></span><span>مشروع منشور</span></div>
-              <h3 class="project-title">دليل العشاء المنزلي الذكي</h3>
-              <p class="project-description">خطة عشاء للأسرة: وصفات سريعة، وتجهيز مسبق في دقائق، وقائمة تسوق تتولد من الوصفات، وميزانية بالريال.</p>
-              <div class="project-footer"><div class="project-tags"><span class="tag">تخطيط منزلي</span><span class="tag">تخطيط الوجبات</span></div><a class="project-link" href="https://dinner.bassamailab.xyz" target="_blank" rel="noopener noreferrer">جرّب المشروع <span class="link-icon" aria-hidden="true">↖</span></a></div>
-            </div>
-          </article>
-        </div>
+      <div class="worlds">
+        <section class="world fursan" aria-labelledby="p-fursan">
+          <button class="tab" type="button" aria-expanded="false" aria-controls="w-fursan">فرسان الحساب</button>
+          <div class="panel" id="w-fursan"><div class="panel-in">
+            <div><h2 id="p-fursan" tabindex="-1">فرسان الحساب</h2><p>تدرّب على جداول الضرب من ١ إلى ١٠: فهم بالمجموعات والمصفوفات، ثم ألعاب وتحديات سرعة.</p>
+              <div class="actions"><a class="btn" href="https://fursan.bassamailab.xyz">جرّب فرسان الحساب</a><a class="more" href="#fursan">تفاصيل المشروع</a></div></div>
+            <img src="assets/fursan-preview-800.webp" srcset="assets/fursan-preview-800.webp 800w, assets/fursan-preview.webp 1600w" sizes="(max-width: 960px) 90vw, 560px" width="800" height="500" alt="الصفحة الرئيسية لفرسان الحساب" loading="lazy" fetchpriority="low">
+          </div></div>
+        </section>
+
+        <section class="world livingbook" aria-labelledby="p-livingbook">
+          <button class="tab" type="button" aria-expanded="false" aria-controls="w-livingbook">الكتاب الحي</button>
+          <div class="panel" id="w-livingbook"><div class="panel-in">
+            <div><h2 id="p-livingbook" tabindex="-1">الكتاب الحي</h2><p>يساعد المعلم على تحويل درس من الكتاب إلى صفحة تفاعلية في ملف واحد.</p>
+              <div class="actions"><span class="wait">قيد الإعداد</span><a class="more" href="#livingbook">تفاصيل المشروع</a></div></div>
+            <img src="assets/livingbook-preview-800.webp" srcset="assets/livingbook-preview-800.webp 800w, assets/livingbook-preview.webp 1600w" sizes="(max-width: 960px) 90vw, 560px" width="800" height="500" alt="سؤال توقّع في درس تجريبي عن الموجات" loading="lazy" fetchpriority="low">
+          </div></div>
+        </section>
+
+        <section class="world wordcraft" aria-labelledby="p-wordcraft">
+          <button class="tab" type="button" aria-expanded="false" aria-controls="w-wordcraft"><bdi>WordCraft</bdi></button>
+          <div class="panel" id="w-wordcraft"><div class="panel-in">
+            <div><h2 id="p-wordcraft" tabindex="-1"><bdi>WordCraft</bdi></h2><p>ألعاب قراءة وإملاء باللغة الإنجليزية لطلبة الصفوف ١ إلى ٤.</p>
+              <div class="actions"><span class="wait">قيد الإعداد</span><a class="more" href="#wordcraft">تفاصيل المشروع</a></div></div>
+            <img src="assets/wordcraft-preview-800.webp" srcset="assets/wordcraft-preview-800.webp 800w, assets/wordcraft-preview.webp 1600w" sizes="(max-width: 960px) 90vw, 560px" width="800" height="500" alt="الصفحة الرئيسية لتطبيق WordCraft" loading="lazy" fetchpriority="low">
+          </div></div>
+        </section>
+
+        <section class="world dinner" aria-labelledby="p-dinner">
+          <button class="tab" type="button" aria-expanded="false" aria-controls="w-dinner">دليل العشاء</button>
+          <div class="panel" id="w-dinner"><div class="panel-in">
+            <div><h2 id="p-dinner" tabindex="-1">دليل العشاء المنزلي الذكي</h2><p>خطة عشاء للأسرة، وتجهيز مسبق في دقائق، وقائمة تسوق تتولد من الوصفات.</p>
+              <div class="actions"><a class="btn" href="https://dinner.bassamailab.xyz">افتح دليل العشاء</a><a class="more" href="#dinner">تفاصيل المشروع</a></div></div>
+            <img src="assets/dinner-preview-800.webp" srcset="assets/dinner-preview-800.webp 800w, assets/dinner-preview.webp 1600w" sizes="(max-width: 960px) 90vw, 560px" width="800" height="500" alt="صفحة اليوم في دليل العشاء" loading="lazy" fetchpriority="low">
+          </div></div>
+        </section>
+
+        <section class="world luban on" aria-labelledby="p-luban">
+          <button class="tab" type="button" aria-expanded="true" aria-controls="w-luban">لُبان</button>
+          <div class="panel" id="w-luban"><div class="panel-in">
+            <div><h2 id="p-luban" tabindex="-1">لُبان</h2><p>من روح عُمان إلى شاشة بيتك: شاشة توقف وواجهة رئيسية لتلفزيونات <bdi>Android TV</bdi> و<bdi>Google TV</bdi>.</p>
+              <div class="actions"><a class="btn" href="https://lubantv.bassamailab.xyz">زر موقع لُبان</a><a class="more" href="#luban">تفاصيل المشروع</a></div></div>
+            <img src="assets/luban-preview-800.webp" srcset="assets/luban-preview-800.webp 800w, assets/luban-preview.webp 1600w" sizes="(max-width: 960px) 90vw, 560px" width="800" height="450" alt="شاشة لُبان في مسقط: بوصلة اليوم والساعة" fetchpriority="high">
+          </div></div>
+        </section>
+
+        <section class="world clacket" aria-labelledby="p-clacket">
+          <button class="tab" type="button" aria-expanded="false" aria-controls="w-clacket">كلاكيت</button>
+          <div class="panel" id="w-clacket"><div class="panel-in">
+            <div><h2 id="p-clacket" tabindex="-1">كلاكيت</h2><p>أجب عن أسئلة قصيرة، وخذ مطالبة جاهزة يبني بها وكيل برمجة عرضًا تقديميًا سينمائيًا.</p>
+              <div class="actions"><a class="btn" href="https://clacket.bassamailab.xyz">جرّب كلاكيت</a><a class="more" href="#clacket">تفاصيل المشروع</a></div></div>
+            <img src="assets/clacket-preview-800.webp" srcset="assets/clacket-preview-800.webp 800w, assets/clacket-preview.webp 1600w" sizes="(max-width: 960px) 90vw, 560px" width="800" height="500" alt="مقدمة موقع كلاكيت" loading="lazy" fetchpriority="low">
+          </div></div>
+        </section>
       </div>
-    </section>
+    </div>
+
+    <div class="wrap projects-head" id="projects">
+      <div>
+        <h2>أشياء خرجت من المختبر.</h2>
+        <p>كل مشروع بدأ بسؤال مختلف، لكنه يشترك مع غيره في الرغبة بتحويل الفكرة إلى شيء يمكن تجربته والاستفادة منه.</p>
+      </div>
+      <dl class="groups">
+        <div><dt>للتعلّم</dt><dd><a href="#fursan">فرسان الحساب</a><a href="#livingbook">الكتاب الحي</a><a href="#wordcraft"><bdi>WordCraft</bdi></a></dd></div>
+        <div><dt>للبيت</dt><dd><a href="#dinner">دليل العشاء</a><a href="#luban">لُبان</a></dd></div>
+        <div><dt>للتقديم</dt><dd><a href="#clacket">كلاكيت</a></dd></div>
+      </dl>
+    </div>
+
+    <article class="scene fursan" id="fursan">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2>فرسان الحساب</h2>
+            <p class="lead">منصة تجعل التدرّب على جدول الضرب أكثر حيوية: يبدأ المتعلّم بالفهم، ثم يتدرّب بأربع عشرة لعبة وتحديات للسرعة والدقة.</p>
+            <dl class="about-it"><div><dt>لمن</dt><dd>من يتعلّم جداول الضرب، ومعه معلّمه وأسرته</dd></div><div><dt>الحالة</dt><dd>منشور</dd></div></dl>
+            <div class="actions"><a class="btn" href="https://fursan.bassamailab.xyz">جرّب فرسان الحساب</a></div>
+          </div>
+          <figure class="shot"><img src="assets/fursan-preview.webp" width="1600" height="1000" alt="واجهة فرسان الحساب وفيها أزرار اللعب السريع وتحدي الزمن" loading="lazy"></figure>
+        </div>
+        <h3 class="path-title">طريق الإتقان في ست مراحل، ولكل مرحلة جداولها</h3>
+        <ol class="path">
+          <li><b>١ و٢</b><span>معنى الضرب</span></li>
+          <li><b>١ إلى ٣</b><span>المضاعفة</span></li>
+          <li><b>٤ و٥</b><span>نمط الخمسات</span></li>
+          <li><b>٦ و٧</b><span>خاصية التوزيع</span></li>
+          <li><b>٨ إلى ١٠</b><span>التسعة والعشرات</span></li>
+          <li><b>١ إلى ١٠</b><span>تحدي الطلاقة</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="scene livingbook" id="livingbook">
+      <div class="wrap">
+        <div class="split flip">
+          <figure class="shot"><img src="assets/livingbook-preview.webp" width="1600" height="1000" alt="صفحة النشاط في درس تجريبي: يختار الطالب توقعه قبل تحريك الموجة" loading="lazy"><figcaption>من درس تجريبي عن التردد والسعة</figcaption></figure>
+          <div>
+            <h2>الكتاب الحي</h2>
+            <p class="lead">يملأ المعلم بيانات درسه فيحصل على مطالبة جاهزة، ثم يفحص الدرس الناتج ويعاينه، ويصدّره ملفًا واحدًا يعمل دون إنترنت.</p>
+            <dl class="about-it"><div><dt>لمن</dt><dd>المعلمين وطلبتهم</dd></div><div><dt>الحالة</dt><dd>قيد الإعداد</dd></div></dl>
+          </div>
+        </div>
+        <ol class="flow">
+          <li><b>توقّع</b><span>يسجّل الطالب توقعه، ويبقى النشاط مقفلًا حتى يفعل.</span></li>
+          <li><b>جرّب</b><span>يغيّر ويلاحظ بنفسه ما يحدث.</span></li>
+          <li><b>قارن</b><span>يرى ما توقعه إلى جانب ما حدث.</span></li>
+          <li><b>فسّر</b><span>ثم يأتيه سؤال يفسّر فيه ما حدث.</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="scene wordcraft" id="wordcraft">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2><bdi>WordCraft</bdi></h2>
+            <p class="lead">تطبيق يتدرّب فيه الطفل على قراءة الكلمات الإنجليزية وكتابتها، بأربعة مستويات ونطق مسموع للكلمات.</p>
+            <dl class="about-it"><div><dt>لمن</dt><dd>طلبة الصفوف ١ إلى ٤</dd></div><div><dt>الحالة</dt><dd>قيد الإعداد</dd></div></dl>
+          </div>
+          <figure class="shot"><img src="assets/wordcraft-preview.webp" width="1600" height="1000" alt="الصفحة الرئيسية لتطبيق WordCraft بالإنجليزية" loading="lazy"></figure>
+        </div>
+        <h3 class="tiles-title">ألعابه</h3>
+        <ul class="tiles" lang="en">
+          <li>Picture to Word</li><li>Listen and Write</li><li>Missing Letter</li><li>Unscramble</li><li>Correct Word</li><li>Spelling Mistake</li><li>Memory Match</li><li>Complete the Sentence</li><li>Word Builder</li><li>Odd One Out</li><li>Sentence Builder</li><li>Word Sprint</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="scene dinner" id="dinner">
+      <div class="wrap">
+        <div class="split flip">
+          <figure class="shot"><img src="assets/dinner-preview.webp" width="1600" height="1000" alt="صفحة اليوم في دليل العشاء وفيها وجبة الغد ومهام التحضير" loading="lazy"></figure>
+          <div>
+            <h2>دليل العشاء المنزلي الذكي</h2>
+            <p class="lead">سؤال «ماذا نطبخ الليلة؟» محسوم مسبقًا: خطة من ١٨ وصفة، وقائمة تسوق تتولد منها، وميزانية بالريال العُماني.</p>
+            <dl class="about-it"><div><dt>لمن</dt><dd>الأسرة التي تريد عشاءً دون حيرة كل يوم</dd></div><div><dt>الحالة</dt><dd>منشور</dd></div></dl>
+            <div class="actions"><a class="btn" href="https://dinner.bassamailab.xyz">افتح دليل العشاء</a></div>
+          </div>
+        </div>
+        <ul class="day">
+          <li><b>يوم التسوق</b><span>قائمة مرتبة حسب أقسام المتجر، ثم تقسيم وغسل بعد العودة حتى لا يتكرر ذلك في أيام الطبخ.</span></li>
+          <li><b>مساء تجهيز غداء الغد</b><span>دقائق من التحضير المسبق لعشاء الغد، والمطبخ مشغول أصلًا.</span></li>
+          <li><b>بعد الغداء</b><span>صفحة «اليوم» تحسم وجبة الليلة، وتحسب متى يبدأ الطبخ من موعد العشاء.</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="scene luban" id="luban">
+      <div class="wrap">
+        <h2>لُبان</h2>
+        <p class="lead">حين يهدأ التلفزيون تبقى شاشته حاضرة: ساعة، ومواقيت الصلاة، وطقس ولايتك، وبهوية عُمانية.</p>
+        <dl class="about-it"><div><dt>لمن</dt><dd>كل بيت فيه تلفزيون بنظام <bdi>Android TV</bdi> أو <bdi>Google TV</bdi>، الإصدار ٨ فأحدث</dd></div><div><dt>الحالة</dt><dd>منشور، مجاني، بلا حساب ولا إعلانات</dd></div></dl>
+        <figure class="shot"><img src="assets/luban-preview.webp" width="1600" height="900" alt="شاشة لُبان في مسقط: بوصلة اليوم ومواقيت الصلاة والساعة والتاريخ" loading="lazy"></figure>
+        <div class="facts">
+          <div><h3>اليوم على بوصلة</h3><p>على بوصلة الملّاحين العُمانيين: الزوال في الأعلى ومنتصف الليل في الأسفل، والصلوات مواقع على حافتها.</p></div>
+          <div><h3>الضبط من الجوال</h3><p>امسح الرمز الظاهر على التلفزيون، واختر مدينتك وبطاقاتك دون حاجة إلى الريموت.</p></div>
+          <div><h3>متصل بالعشاء</h3><p>اربطه <a href="#dinner">بدليل العشاء</a> مرة واحدة، فيظهر «عشاء الليلة» على الشاشة.</p></div>
+        </div>
+        <div class="actions"><a class="btn" href="https://lubantv.bassamailab.xyz">زر موقع لُبان</a></div>
+      </div>
+    </article>
+
+    <article class="scene clacket" id="clacket">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2>كلاكيت</h2>
+            <p class="lead">أجب عن أسئلة قصيرة أو أضف عرضك الحالي، فيكتب لك مطالبة تلصقها في وكيل برمجة ليبني عرضًا على شكل صفحة ويب. ملفك لا يغادر جهازك.</p>
+            <dl class="about-it"><div><dt>لمن</dt><dd>من يقدّم عرضًا ولديه اشتراك مدفوع في وكيل برمجة</dd></div><div><dt>الحالة</dt><dd>منشور</dd></div></dl>
+            <div class="actions"><a class="btn" href="https://clacket.bassamailab.xyz">جرّب كلاكيت</a></div>
+          </div>
+          <figure class="shot"><img src="assets/clacket-preview.webp" width="1600" height="1000" alt="مقدمة موقع كلاكيت: عرضك القادم فيلم لا شرائح" loading="lazy"></figure>
+        </div>
+        <h3 class="gates-title">يتوقف الوكيل عند أربع بوابات، ولا يكمل حتى توافق</h3>
+        <ol class="gates">
+          <li><b>الخطة</b><span>ثلاثة اتجاهات بصرية، وتقسيم مقترح للشرائح.</span></li>
+          <li><b>المحرك</b><span>التنقل وأزرار التحكم، لتجربها بجهاز التقليب.</span></li>
+          <li><b>الشكل</b><span>الخلفية المتحركة والألوان وأول شريحة حقيقية.</span></li>
+          <li><b>الأدوات</b><span>نافذة المقدّم، وملف PDF، ونسخة احتياطية.</span></li>
+        </ol>
+      </div>
+    </article>
 
     <section class="philosophy" id="philosophy">
-      <div class="container">
-        <div class="philosophy-panel reveal">
-          <div class="philosophy-copy"><span class="eyebrow">فلسفة المختبر</span><h2>مجالات مختلفة.<br><span>فضول واحد.</span></h2><p>لا أبدأ دائمًا من المكان نفسه. أحيانًا توجد مشكلة تستحق حلًا، وأحيانًا تقودني فكرة مثيرة إلى تجربة جديدة. ما يجمع مشاريعي ليس المجال الذي تنتمي إليه، بل الرغبة في اكتشاف ما يمكن بناؤه عندما يلتقي الفضول بالأدوات المناسبة.</p></div>
-          <div class="philosophy-symbol" aria-hidden="true"><div class="symbol-inner"><svg viewBox="0 0 64 64" fill="none"><path d="M24 9h16m-13 0v14L15 44a8 8 0 0 0 7 12h20a8 8 0 0 0 7-12L37 23V9" stroke="#BFE6D9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 41h22M26 34l5 3 6-7" stroke="#F0CF76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="43" r="2" fill="#EEA17D"/></svg></div></div>
-        </div>
+      <div class="wrap">
+        <h2><span>مجالات مختلفة.</span> <span>فضول واحد.</span></h2>
+        <div class="spectrum" aria-hidden="true"><i class="fursan"></i><i class="livingbook"></i><i class="wordcraft"></i><i class="dinner"></i><i class="luban"></i><i class="clacket"></i></div>
+        <p>لا أبدأ دائمًا من المكان نفسه. أحيانًا توجد مشكلة تستحق حلًا، وأحيانًا تقودني فكرة مثيرة إلى تجربة جديدة. ما يجمع مشاريعي ليس المجال الذي تنتمي إليه، بل الرغبة في اكتشاف ما يمكن بناؤه عندما يلتقي الفضول بالأدوات المناسبة.</p>
       </div>
     </section>
 
-    <section class="about-section" id="about">
-      <div class="container">
-        <div class="about-panel reveal">
-          <div class="about-copy"><span class="eyebrow">الشخص خلف التجارب</span><h2>أنا بسام، وهذا مختبري الشخصي.</h2><p>أتعامل مع الذكاء الاصطناعي بوصفه مساحة للتعلّم والتجريب وصناعة الأشياء، لا مجرد وسيلة للحصول على الإجابات. هذا المختبر يوثّق ما قادني الفضول أو الحاجة إلى بنائه، وما قد تقودني إليه الأفكار القادمة.</p><a class="small-link contact-link" href="https://www.linkedin.com/in/aq-bassam" target="_blank" rel="noopener noreferrer">تواصل معي على لينكدإن <span class="arrow" aria-hidden="true">↖</span></a></div>
-          <div class="about-stamp" aria-label="فضول، تجربة، بناء"><span>فضول<br>✳<br>تجربة · بناء</span></div>
+    <section class="about" id="about">
+      <div class="wrap">
+        <h2>أنا بسام، وهذا مختبري الشخصي.</h2>
+        <div>
+          <p>أتعامل مع الذكاء الاصطناعي بوصفه مساحة للتعلّم والتجريب وصناعة الأشياء، لا مجرد وسيلة للحصول على الإجابات. هذا المختبر يوثّق ما قادني الفضول أو الحاجة إلى بنائه، وما قد تقودني إليه الأفكار القادمة.</p>
+          <a class="btn" href="https://www.linkedin.com/in/aq-bassam">تواصل معي على لينكدإن</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 22.5 12.3 9h3.4L21 22.5M9.2 17.5h9.6M20.8 11.2l4.8 2.8-4.8 2.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25.8" cy="22.5" r="2.2" fill="#F0CF76"/></svg></span><span>BassamAI Lab <span class="footer-note">· أفكار وتجارب تستمر</span></span></a>
-      <div class="footer-note">© 2026 BassamAI Lab. صُنع بفضول.</div>
-      <nav class="footer-links" aria-label="روابط التذييل"><a href="#projects">المشاريع</a><a href="#about">عن المختبر</a><a href="https://www.linkedin.com/in/aq-bassam" target="_blank" rel="noopener noreferrer">لينكدإن</a><a href="#home">العودة للأعلى ↑</a></nav>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 <bdi>BassamAI Lab</bdi>. صُنع بفضول.</span>
+      <a href="#main">العودة إلى الأعلى</a>
     </div>
   </footer>
 
   <script>
-    document.documentElement.classList.add('js');
-
-    // Mobile navigation
-    const menuToggle = document.querySelector('.menu-toggle');
-    const siteMenu = document.querySelector('#site-menu');
-    if (menuToggle && siteMenu) {
-      menuToggle.addEventListener('click', () => {
-        const isOpen = siteMenu.classList.toggle('is-open');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.setAttribute('aria-label', isOpen ? 'إغلاق القائمة' : 'فتح القائمة');
-      });
-      siteMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-        siteMenu.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'فتح القائمة');
-      }));
+    const worlds = [...document.querySelectorAll('.worlds .world')];
+    function openWorld(target) {
+      for (const world of worlds) {
+        world.classList.toggle('on', world === target);
+        world.querySelector('.tab').setAttribute('aria-expanded', String(world === target));
+      }
     }
-
-    // Gentle reveal animation, with graceful fallback when IntersectionObserver is unavailable.
-    const revealElements = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      revealElements.forEach(element => observer.observe(element));
-    } else {
-      revealElements.forEach(element => element.classList.add('is-visible'));
+    for (const world of worlds) {
+      world.querySelector('.tab').addEventListener('click', () => {
+        openWorld(world);
+        // The pressed button is now hidden, so keyboard focus moves to the opened title.
+        world.querySelector('h2').focus({ preventScroll: true });
+      });
     }
   </script>
 </body>
