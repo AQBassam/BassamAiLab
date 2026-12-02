@@ -32,7 +32,8 @@
       --ease: cubic-bezier(.16, 1, .3, 1);
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: rgb(127 127 127 / .22); }
+    a, button { touch-action: manipulation; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: Alexandria, Tahoma, sans-serif; font-weight: 300; line-height: 1.9; }
     img { display: block; max-width: 100%; height: auto; }
     b, dt { font-weight: 700; }
@@ -65,23 +66,35 @@
     .luban { --w: #0a1b2e; --on: #f3ecdc; --acc: #e5ab55; --mute: #c9cfd6; }
     .clacket { --w: #122a25; --on: #f2f4ee; --acc: #f1cf6e; --mute: #c3d1cb; }
 
-    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 24px; border: 2px solid var(--acc); border-radius: 99px; background: var(--acc); color: var(--w); font-weight: 700; font-size: .95rem; text-decoration: none; transition: transform .25s var(--ease); }
-    .btn:hover { transform: translateY(-2px); }
-    .btn:active { transform: none; }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 24px; border: 2px solid var(--acc); border-radius: 99px; background: var(--acc); color: var(--w); font-weight: 700; font-size: .95rem; text-decoration: none; transition: transform .16s var(--ease); }
+    .btn:active { transform: scale(.97); }
     .wait { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border: 2px dashed currentColor; border-radius: 99px; font-weight: 500; font-size: .92rem; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 22px; }
     .more { font-weight: 500; font-size: .92rem; padding-block: 8px; }
 
     /* Six worlds */
     .worlds { display: flex; gap: 6px; height: clamp(450px, 62vh, 580px); }
-    .world { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 14px; background: var(--w); color: var(--on); transition: flex-grow .7s var(--ease); }
+    .world { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 14px; background: var(--w); color: var(--on); transition: flex-grow .5s var(--ease); }
     .world.on { flex-grow: 8; }
     .tab { position: absolute; inset: 0; width: 100%; border: 0; background: none; color: inherit; font: 700 1.3rem Alexandria, Tahoma, sans-serif; cursor: pointer; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; }
-    .tab:hover { background: rgb(255 255 255 / .1); }
+    .tab:active { background: rgb(127 127 127 / .22); }
     .tab:focus-visible { outline-offset: -8px; }
     .on .tab { visibility: hidden; }
     .panel { position: absolute; inset: 0; container-type: inline-size; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
-    .on .panel { visibility: visible; opacity: 1; transition: opacity .35s .28s, visibility 0s; }
+    .on .panel { visibility: visible; opacity: 1; transition: opacity .3s .16s, visibility 0s; }
+    .panel-in > * { translate: 0 14px; transition: translate .2s var(--ease); }
+    .on .panel-in > * { translate: 0 0; transition: translate .45s var(--ease) .16s; }
+    .on .panel-in > img { transition-delay: .22s; }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { transform: translateY(-2px); }
+      .btn:active { transform: scale(.97); }
+      .tab:hover { background: rgb(255 255 255 / .1); }
+    }
+    @media (min-width: 961px) and (hover: hover) and (pointer: fine) {
+      .world:not(.on):hover { flex-grow: 1.45; }
+    }
+    /* Keyboard activation opens at once. */
+    .worlds.instant .world, .worlds.instant .panel, .worlds.instant .panel-in > * { transition: none; }
     .panel-in { height: 100%; display: grid; grid-template-columns: 1fr 1.5fr; gap: 28px; align-items: center; padding: 30px; }
     .panel h2 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); margin-bottom: 8px; }
     .panel h2:focus { outline: none; }
@@ -102,6 +115,21 @@
     .groups dt { font-weight: 800; }
     .groups dd { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 20px; }
     .groups a { font-weight: 400; }
+
+    /* Project rail: stays on screen while the project scenes are read */
+    .rail { position: sticky; top: 0; z-index: 4; background: var(--paper); border-block: 1px solid var(--line); }
+    .rail ul { display: flex; gap: 4px; list-style: none; margin-block: 0; padding: 8px 0; overflow-x: auto; scrollbar-width: none; }
+    .rail li { flex: 1 0 auto; }
+    .rail a { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 6px 14px; border-radius: 99px; font-size: .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; transition: background-color .2s ease, color .2s ease; }
+    .rail a::before { content: ""; width: 12px; height: 12px; flex: none; border-radius: 50%; background: var(--w); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
+    .rail a { color: var(--ink); }
+    .rail a[aria-current] { background: var(--w); color: var(--on); font-weight: 700; }
+    .rail a[aria-current]::before { background: var(--on); box-shadow: none; }
+    .rail a:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+    .rail a[aria-current]:focus-visible { outline-color: var(--on); outline-offset: -5px; }
+    @media (hover: hover) and (pointer: fine) { .rail a:not([aria-current]):hover { background: #eef0f2; } }
+    .scene { scroll-margin-top: 60px; }
+    .scene a { scroll-margin-top: 76px; }
 
     /* Scenes */
     .scene { background: var(--w); color: var(--on); padding-block: clamp(64px, 8vw, 112px); overflow: hidden; }
@@ -201,6 +229,9 @@
       .flow, .gates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .gates li:nth-child(n) { border-radius: 12px; }
       .day, .facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .panel-in > *, .on .panel-in > * { translate: none; transition: none; }
+      .worlds.used:not(.instant) .on .panel-in { transition: opacity .25s ease, translate .25s var(--ease); }
+      @starting-style { .worlds.used:not(.instant) .on .panel-in { opacity: 0; translate: 0 -8px; } }
     }
     @media (max-width: 520px) {
       .flow, .gates { grid-template-columns: minmax(0, 1fr); }
@@ -216,7 +247,10 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .world, .panel, .on .panel, .btn { transition: none; }
+      .world, .btn, .rail a { transition: none; }
+      .panel-in > *, .on .panel-in > * { translate: none; transition: none; }
+      .on .panel { transition: opacity .2s, visibility 0s; }
+      .worlds.used .on .panel-in { translate: none; transition: opacity .2s; }
     }
   </style>
 </head>
@@ -225,7 +259,7 @@
 
   <header class="wrap">
     <nav class="nav" aria-label="التنقل الرئيسي">
-      <a class="brand" href="#main"><img src="assets/favicon.svg" alt="" width="30" height="30">BassamAI Lab</a>
+      <a class="brand" href="#main" translate="no"><img src="assets/favicon.svg" alt="" width="30" height="30">BassamAI Lab</a>
       <ul>
         <li><a href="#projects">المشاريع</a></li>
         <li><a href="#philosophy">فلسفة المختبر</a></li>
@@ -261,9 +295,9 @@
         </section>
 
         <section class="world wordcraft" aria-labelledby="p-wordcraft">
-          <button class="tab" type="button" aria-expanded="false" aria-controls="w-wordcraft"><bdi>WordCraft</bdi></button>
+          <button class="tab" type="button" aria-expanded="false" aria-controls="w-wordcraft"><bdi translate="no">WordCraft</bdi></button>
           <div class="panel" id="w-wordcraft"><div class="panel-in">
-            <div><h2 id="p-wordcraft" tabindex="-1"><bdi>WordCraft</bdi></h2><p>ألعاب قراءة وإملاء باللغة الإنجليزية لطلبة الصفوف ١ إلى ٤.</p>
+            <div><h2 id="p-wordcraft" tabindex="-1"><bdi translate="no">WordCraft</bdi></h2><p>ألعاب قراءة وإملاء باللغة الإنجليزية لطلبة الصفوف ١ إلى ٤.</p>
               <div class="actions"><span class="wait">قيد الإعداد</span><a class="more" href="#wordcraft">تفاصيل المشروع</a></div></div>
             <img src="assets/wordcraft-preview-800.webp" srcset="assets/wordcraft-preview-800.webp 800w, assets/wordcraft-preview.webp 1600w" sizes="(max-width: 960px) 90vw, 560px" width="800" height="500" alt="الصفحة الرئيسية لتطبيق WordCraft" loading="lazy" fetchpriority="low">
           </div></div>
@@ -281,7 +315,7 @@
         <section class="world luban on" aria-labelledby="p-luban">
           <button class="tab" type="button" aria-expanded="true" aria-controls="w-luban">لُبان</button>
           <div class="panel" id="w-luban"><div class="panel-in">
-            <div><h2 id="p-luban" tabindex="-1">لُبان</h2><p>من روح عُمان إلى شاشة بيتك: شاشة توقف وواجهة رئيسية لتلفزيونات <bdi>Android TV</bdi> و<bdi>Google TV</bdi>.</p>
+            <div><h2 id="p-luban" tabindex="-1">لُبان</h2><p>من روح عُمان إلى شاشة بيتك: شاشة توقف وواجهة رئيسية لتلفزيونات <bdi translate="no">Android&nbsp;TV</bdi> و<bdi translate="no">Google&nbsp;TV</bdi>.</p>
               <div class="actions"><a class="btn" href="https://lubantv.bassamailab.xyz">زر موقع لُبان</a><a class="more" href="#luban">تفاصيل المشروع</a></div></div>
             <img src="assets/luban-preview-800.webp" srcset="assets/luban-preview-800.webp 800w, assets/luban-preview.webp 1600w" sizes="(max-width: 960px) 90vw, 560px" width="800" height="450" alt="شاشة لُبان في مسقط: بوصلة اليوم والساعة" fetchpriority="high">
           </div></div>
@@ -304,11 +338,23 @@
         <p>كل مشروع بدأ بسؤال مختلف، لكنه يشترك مع غيره في الرغبة بتحويل الفكرة إلى شيء يمكن تجربته والاستفادة منه.</p>
       </div>
       <dl class="groups">
-        <div><dt>للتعلّم</dt><dd><a href="#fursan">فرسان الحساب</a><a href="#livingbook">الكتاب الحي</a><a href="#wordcraft"><bdi>WordCraft</bdi></a></dd></div>
+        <div><dt>للتعلّم</dt><dd><a href="#fursan">فرسان الحساب</a><a href="#livingbook">الكتاب الحي</a><a href="#wordcraft"><bdi translate="no">WordCraft</bdi></a></dd></div>
         <div><dt>للبيت</dt><dd><a href="#dinner">دليل العشاء</a><a href="#luban">لُبان</a></dd></div>
         <div><dt>للتقديم</dt><dd><a href="#clacket">كلاكيت</a></dd></div>
       </dl>
     </div>
+
+    <div class="scenes">
+    <nav class="rail" aria-label="مشاهد المشاريع">
+      <ul class="wrap">
+        <li><a class="fursan" href="#fursan">فرسان الحساب</a></li>
+        <li><a class="livingbook" href="#livingbook">الكتاب الحي</a></li>
+        <li><a class="wordcraft" href="#wordcraft"><bdi translate="no">WordCraft</bdi></a></li>
+        <li><a class="dinner" href="#dinner">دليل العشاء</a></li>
+        <li><a class="luban" href="#luban">لُبان</a></li>
+        <li><a class="clacket" href="#clacket">كلاكيت</a></li>
+      </ul>
+    </nav>
 
     <article class="scene fursan" id="fursan">
       <div class="wrap">
@@ -356,14 +402,14 @@
       <div class="wrap">
         <div class="split">
           <div>
-            <h2><bdi>WordCraft</bdi></h2>
+            <h2><bdi translate="no">WordCraft</bdi></h2>
             <p class="lead">تطبيق يتدرّب فيه الطفل على قراءة الكلمات الإنجليزية وكتابتها، بأربعة مستويات ونطق مسموع للكلمات.</p>
             <dl class="about-it"><div><dt>لمن</dt><dd>طلبة الصفوف ١ إلى ٤</dd></div><div><dt>الحالة</dt><dd>قيد الإعداد</dd></div></dl>
           </div>
           <figure class="shot"><img src="assets/wordcraft-preview.webp" width="1600" height="1000" alt="الصفحة الرئيسية لتطبيق WordCraft بالإنجليزية" loading="lazy"></figure>
         </div>
         <h3 class="tiles-title">ألعابه</h3>
-        <ul class="tiles" lang="en">
+        <ul class="tiles" lang="en" translate="no">
           <li>Picture to Word</li><li>Listen and Write</li><li>Missing Letter</li><li>Unscramble</li><li>Correct Word</li><li>Spelling Mistake</li><li>Memory Match</li><li>Complete the Sentence</li><li>Word Builder</li><li>Odd One Out</li><li>Sentence Builder</li><li>Word Sprint</li>
         </ul>
       </div>
@@ -392,7 +438,7 @@
       <div class="wrap">
         <h2>لُبان</h2>
         <p class="lead">حين يهدأ التلفزيون تبقى شاشته حاضرة: ساعة، ومواقيت الصلاة، وطقس ولايتك، وبهوية عُمانية.</p>
-        <dl class="about-it"><div><dt>لمن</dt><dd>كل بيت فيه تلفزيون بنظام <bdi>Android TV</bdi> أو <bdi>Google TV</bdi>، الإصدار ٨ فأحدث</dd></div><div><dt>الحالة</dt><dd>منشور، مجاني، بلا حساب ولا إعلانات</dd></div></dl>
+        <dl class="about-it"><div><dt>لمن</dt><dd>كل بيت فيه تلفزيون بنظام <bdi translate="no">Android&nbsp;TV</bdi> أو <bdi translate="no">Google&nbsp;TV</bdi>، الإصدار ٨ فأحدث</dd></div><div><dt>الحالة</dt><dd>منشور، مجاني، بلا حساب ولا إعلانات</dd></div></dl>
         <figure class="shot"><img src="assets/luban-preview.webp" width="1600" height="900" alt="شاشة لُبان في مسقط: بوصلة اليوم ومواقيت الصلاة والساعة والتاريخ" loading="lazy"></figure>
         <div class="facts">
           <div><h3>اليوم على بوصلة</h3><p>على بوصلة الملّاحين العُمانيين: الزوال في الأعلى ومنتصف الليل في الأسفل، والصلوات مواقع على حافتها.</p></div>
@@ -424,6 +470,8 @@
       </div>
     </article>
 
+    </div>
+
     <section class="philosophy" id="philosophy">
       <div class="wrap">
         <h2><span>مجالات مختلفة.</span> <span>فضول واحد.</span></h2>
@@ -445,13 +493,14 @@
 
   <footer>
     <div class="wrap">
-      <span>© 2026 <bdi>BassamAI Lab</bdi>. صُنع بفضول.</span>
+      <span>© 2026 <bdi translate="no">BassamAI Lab</bdi>. صُنع بفضول.</span>
       <a href="#main">العودة إلى الأعلى</a>
     </div>
   </footer>
 
   <script>
-    const worlds = [...document.querySelectorAll('.worlds .world')];
+    const list = document.querySelector('.worlds');
+    const worlds = [...list.querySelectorAll('.world')];
     function openWorld(target) {
       for (const world of worlds) {
         world.classList.toggle('on', world === target);
@@ -459,12 +508,42 @@
       }
     }
     for (const world of worlds) {
-      world.querySelector('.tab').addEventListener('click', () => {
+      world.querySelector('.tab').addEventListener('click', event => {
+        list.classList.toggle('instant', event.detail === 0);
+        list.classList.add('used');
         openWorld(world);
+        // The address names the open world, so it can be shared.
+        history.replaceState(null, '', '#' + world.querySelector('.panel').id);
         // The pressed button is now hidden, so keyboard focus moves to the opened title.
         world.querySelector('h2').focus({ preventScroll: true });
       });
     }
+    function openFromAddress() {
+      const world = worlds.find(w => '#' + w.querySelector('.panel').id === location.hash);
+      if (!world) return;
+      list.classList.add('instant');
+      openWorld(world);
+      list.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+    addEventListener('hashchange', openFromAddress);
+    openFromAddress();
+
+    // The rail marks the scene that crosses the upper middle of the screen.
+    const rail = document.querySelector('.rail ul');
+    function markScene(id) {
+      for (const link of rail.querySelectorAll('a')) {
+        const current = link.hash === '#' + id;
+        if (current === link.hasAttribute('aria-current')) continue;
+        if (!current) { link.removeAttribute('aria-current'); continue; }
+        link.setAttribute('aria-current', 'location');
+        const box = rail.getBoundingClientRect(), own = link.getBoundingClientRect();
+        rail.scrollBy({ left: (own.left + own.right - box.left - box.right) / 2 });
+      }
+    }
+    const watcher = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) markScene(entry.target.id);
+    }, { rootMargin: '-40% 0px -59% 0px' });
+    for (const scene of document.querySelectorAll('.scene')) watcher.observe(scene);
   </script>
 </body>
 </html>
