@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="مختبر بسام الشخصي: ستة مشاريع رقمية بُنيت بمساعدة أدوات الذكاء الاصطناعي، للتعلّم وللبيت وللتقديم.">
+  <meta name="description" content="مختبر بسام الشخصي: سبعة مشاريع رقمية بُنيت بمساعدة أدوات الذكاء الاصطناعي، للتعلّم وللبيت وللتقديم وللبحث.">
   <meta property="og:title" content="BassamAI Lab — أشياء احتجتها أو أثارت فضولي، فبنيتها">
-  <meta property="og:description" content="ستة مشاريع من مختبر شخصي: للتعلّم، وللبيت، وللتقديم.">
+  <meta property="og:description" content="سبعة مشاريع من مختبر شخصي: للتعلّم، وللبيت، وللتقديم، وللبحث.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bassamailab.xyz/">
   <meta property="og:locale" content="ar_OM">
@@ -65,6 +65,7 @@
     .dinner { --w: #f6dcc0; --on: #183726; --acc: #1f5238; --mute: #39503f; }
     .luban { --w: #0a1b2e; --on: #f3ecdc; --acc: #e5ab55; --mute: #c9cfd6; }
     .clacket { --w: #122a25; --on: #f2f4ee; --acc: #f1cf6e; --mute: #c3d1cb; }
+    .bahith { --w: #0b3c49; --on: #fff; --acc: #7fd3e2; --mute: #cdedf3; }
 
     .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 24px; border: 2px solid var(--acc); border-radius: 99px; background: var(--acc); color: var(--w); font-weight: 700; font-size: .95rem; text-decoration: none; transition: transform .16s var(--ease); }
     .btn:active { transform: scale(.97); }
@@ -72,7 +73,7 @@
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 22px; }
     .more { font-weight: 500; font-size: .92rem; padding-block: 8px; }
 
-    /* Six worlds */
+    /* Seven worlds */
     .worlds { display: flex; gap: 6px; height: clamp(450px, 62vh, 580px); }
     .world { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 14px; background: var(--w); color: var(--on); transition: flex-grow .5s var(--ease); }
     .world.on { flex-grow: 8; }
@@ -198,7 +199,7 @@
     .philosophy { padding-block: clamp(80px, 11vw, 150px); }
     .philosophy h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); }
     .philosophy h2 span { display: block; }
-    .spectrum { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-block: 36px; height: 18px; }
+    .spectrum { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-block: 36px; height: 18px; }
     .spectrum i { background: var(--w); border-radius: 99px; }
     .philosophy p { font-size: 1.18rem; max-width: 62ch; color: var(--soft); line-height: 2.1; }
     .about { background: var(--ink); color: #fff; padding-block: clamp(64px, 8vw, 104px); }
@@ -272,7 +273,7 @@
     <div class="wrap">
       <div class="intro">
         <h1><span>أشياء احتجتها أو أثارت فضولي،</span> <span>فبنيتها.</span></h1>
-        <p>هذا مختبري الشخصي. فيه ستة مشاريع – حتى الآن – للتعلّم وللبيت وللتقديم، اختر واحدًا وادخل عالمه.</p>
+        <p>هذا مختبري الشخصي. فيه سبعة مشاريع – حتى الآن – للتعلّم وللبيت وللتقديم وللبحث، اختر واحدًا وادخل عالمه.</p>
       </div>
 
       <div class="worlds">
@@ -329,6 +330,15 @@
             <img src="assets/clacket-preview-800.webp" srcset="assets/clacket-preview-800.webp 800w, assets/clacket-preview.webp 1600w" sizes="(max-width: 960px) 90vw, 560px" width="800" height="500" alt="مقدمة موقع كلاكيت" loading="lazy" fetchpriority="low">
           </div></div>
         </section>
+
+        <section class="world bahith" aria-labelledby="p-bahith">
+          <button class="tab" type="button" aria-expanded="false" aria-controls="w-bahith">حزمة الباحث</button>
+          <div class="panel" id="w-bahith"><div class="panel-in">
+            <div><h2 id="p-bahith" tabindex="-1">حزمة الباحث</h2><p>تسع مهارات تُضاف إلى Claude، ترافق رسالة الماجستير أو الدكتوراه بالعربية والإنجليزية.</p>
+              <div class="actions"><a class="btn" href="https://bahith.bassamailab.xyz">زر موقع حزمة الباحث</a><a class="more" href="#bahith">تفاصيل المشروع</a></div></div>
+            <img src="assets/bahith-preview-800.webp" srcset="assets/bahith-preview-800.webp 800w, assets/bahith-preview.webp 1600w" sizes="(max-width: 960px) 90vw, 560px" width="800" height="500" alt="غلاف دليل تشغيل حزمة الباحث" loading="lazy" fetchpriority="low">
+          </div></div>
+        </section>
       </div>
     </div>
 
@@ -341,6 +351,7 @@
         <div><dt>للتعلّم</dt><dd><a href="#fursan">فرسان الحساب</a><a href="#livingbook">الكتاب الحي</a><a href="#wordcraft"><bdi translate="no">WordCraft</bdi></a></dd></div>
         <div><dt>للبيت</dt><dd><a href="#dinner">دليل العشاء</a><a href="#luban">لُبان</a></dd></div>
         <div><dt>للتقديم</dt><dd><a href="#clacket">كلاكيت</a></dd></div>
+        <div><dt>للبحث</dt><dd><a href="#bahith">حزمة الباحث</a></dd></div>
       </dl>
     </div>
 
@@ -353,6 +364,7 @@
         <li><a class="dinner" href="#dinner">دليل العشاء</a></li>
         <li><a class="luban" href="#luban">لُبان</a></li>
         <li><a class="clacket" href="#clacket">كلاكيت</a></li>
+        <li><a class="bahith" href="#bahith">حزمة الباحث</a></li>
       </ul>
     </nav>
 
@@ -470,12 +482,26 @@
       </div>
     </article>
 
+    <article class="scene bahith" id="bahith">
+      <div class="wrap">
+        <div class="split flip">
+          <figure class="shot"><img src="assets/bahith-preview.webp" width="1600" height="1000" alt="غلاف دليل تشغيل حزمة الباحث، وإلى جانبه فهرس فصوله" loading="lazy"><figcaption>من دليل التشغيل، الإصدار 1.8.0</figcaption></figure>
+          <div>
+            <h2>حزمة الباحث</h2>
+            <p class="lead">تكتب طلبك كما تقوله لزميل، فيختار Claude المهارة المناسبة: من اختيار الموضوع حتى المناقشة والنشر، دون مرجع أو رقم مختلق.</p>
+            <dl class="about-it"><div><dt>لمن</dt><dd>طلبة الماجستير والدكتوراه، ومن يشرف عليهم أو يدرّبهم</dd></div><div><dt>الحالة</dt><dd>منشور، مجاني ومفتوح المصدر</dd></div></dl>
+            <div class="actions"><a class="btn" href="https://bahith.bassamailab.xyz">زر موقع حزمة الباحث</a></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
     </div>
 
     <section class="philosophy" id="philosophy">
       <div class="wrap">
         <h2><span>مجالات مختلفة.</span> <span>فضول واحد.</span></h2>
-        <div class="spectrum" aria-hidden="true"><i class="fursan"></i><i class="livingbook"></i><i class="wordcraft"></i><i class="dinner"></i><i class="luban"></i><i class="clacket"></i></div>
+        <div class="spectrum" aria-hidden="true"><i class="fursan"></i><i class="livingbook"></i><i class="wordcraft"></i><i class="dinner"></i><i class="luban"></i><i class="clacket"></i><i class="bahith"></i></div>
         <p>لا أبدأ دائمًا من المكان نفسه. أحيانًا توجد مشكلة تستحق حلًا، وأحيانًا تقودني فكرة مثيرة إلى تجربة جديدة. ما يجمع مشاريعي ليس المجال الذي تنتمي إليه، بل الرغبة في اكتشاف ما يمكن بناؤه عندما يلتقي الفضول بالأدوات المناسبة.</p>
       </div>
     </section>
