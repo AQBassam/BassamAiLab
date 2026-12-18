@@ -74,7 +74,7 @@
     .more { font-weight: 500; font-size: .92rem; padding-block: 8px; }
 
     /* Seven worlds */
-    .worlds { display: flex; gap: 6px; height: clamp(450px, 62vh, 580px); }
+    .worlds { --h: clamp(450px, 62vh, 580px); display: flex; gap: 6px; height: var(--h); }
     .world { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 14px; background: var(--w); color: var(--on); transition: flex-grow .5s var(--ease); }
     .world.on { flex-grow: 8; }
     .tab { position: absolute; inset: 0; width: 100%; border: 0; background: none; color: inherit; font: 700 1.3rem Alexandria, Tahoma, sans-serif; cursor: pointer; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; }
@@ -102,9 +102,13 @@
     .panel h2:focus-visible { outline: 3px solid currentColor; }
     .panel p { font-size: .96rem; }
     .panel img { width: 100%; border-radius: 8px; box-shadow: 0 24px 48px -22px rgb(0 0 0 / .65); }
+    /* A near-square shot with rounded, transparent corners: it keeps its own proportions and must fit the column height. */
+    .panel img.card, .shot img.card { border-radius: 3.84% / 4.63%; }
+    .panel img.card { width: auto; max-width: 100%; max-height: calc(var(--h) - 60px); justify-self: center; }
     @container (max-width: 700px) {
       .panel-in { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 20px; }
       .panel img { order: -1; max-height: 230px; width: auto; margin-inline: auto; }
+      .panel img.card { max-height: 230px; }
     }
 
     /* Project index */
@@ -222,6 +226,7 @@
       .on .panel { display: block; position: static; }
       .panel-in { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 20px; }
       .panel img { order: 0; max-height: none; width: 100%; }
+      .panel img.card { max-height: none; width: auto; margin-inline: auto; }
       .projects-head { padding-block: 72px 40px; }
       .path { grid-template-columns: minmax(0, 1fr); gap: 14px; }
       .path li { text-align: right; padding: 0 62px 0 0; min-height: 52px; }
@@ -336,7 +341,7 @@
           <div class="panel" id="w-bahith"><div class="panel-in">
             <div><h2 id="p-bahith" tabindex="-1">حزمة الباحث</h2><p>تسع مهارات تُضاف إلى Claude، ترافق رسالة الماجستير أو الدكتوراه بالعربية والإنجليزية.</p>
               <div class="actions"><a class="btn" href="https://bahith.bassamailab.xyz">زر موقع حزمة الباحث</a><a class="more" href="#bahith">تفاصيل المشروع</a></div></div>
-            <img src="assets/bahith-preview-800.webp" srcset="assets/bahith-preview-800.webp 800w, assets/bahith-preview.webp 1600w" sizes="(max-width: 960px) 90vw, 560px" width="800" height="500" alt="غلاف دليل تشغيل حزمة الباحث" loading="lazy" fetchpriority="low">
+            <img class="card" src="assets/bahith-preview-800.webp" srcset="assets/bahith-preview-800.webp 800w, assets/bahith-preview.webp 1147w" sizes="(max-width: 960px) 90vw, 460px" width="800" height="663" alt="مسار الرسالة في ثماني مراحل: من الموضوع حتى المناقشة والنشر" loading="lazy" fetchpriority="low">
           </div></div>
         </section>
       </div>
@@ -485,7 +490,7 @@
     <article class="scene bahith" id="bahith">
       <div class="wrap">
         <div class="split flip">
-          <figure class="shot"><img src="assets/bahith-preview.webp" width="1600" height="1000" alt="غلاف دليل تشغيل حزمة الباحث، وإلى جانبه فهرس فصوله" loading="lazy"><figcaption>من دليل التشغيل، الإصدار 1.8.0</figcaption></figure>
+          <figure class="shot"><img class="card" src="assets/bahith-preview.webp" width="1147" height="950" alt="مسار الرسالة في ثماني مراحل: الموضوع، الدراسات السابقة، المنهجية، جمع البيانات، التحليل، الصياغة، النقد والتدقيق، المناقشة والنشر" loading="lazy"></figure>
           <div>
             <h2>حزمة الباحث</h2>
             <p class="lead">تكتب طلبك كما تقوله لزميل، فيختار Claude المهارة المناسبة: من اختيار الموضوع حتى المناقشة والنشر، دون مرجع أو رقم مختلق.</p>
